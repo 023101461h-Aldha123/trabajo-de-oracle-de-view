@@ -1,0 +1,270 @@
+
+-- Eliminación de tablas de la base Diagnosticos para reinicio limpio
+DROP TABLE tEnfermedadEnElDiagnostico CASCADE CONSTRAINTS;
+DROP TABLE tEspecialidadDelMedico CASCADE CONSTRAINTS;
+DROP TABLE tDiagnostico CASCADE CONSTRAINTS;
+DROP TABLE tEnfermedad CASCADE CONSTRAINTS;
+DROP TABLE tEspecialidad CASCADE CONSTRAINTS;
+DROP TABLE tMedico CASCADE CONSTRAINTS;
+DROP TABLE tPaciente CASCADE CONSTRAINTS;
+
+/* ==========================================================
+   2. CREACIÓN DEL MODELO FÍSICO (TABLAS)
+   ========================================================== */
+
+CREATE TABLE tPaciente (
+    codP VARCHAR2(4) PRIMARY KEY,
+    tipoDocP VARCHAR2(15),
+    nroDocP VARCHAR2(12),
+    paternoP VARCHAR2(50),
+    maternoP VARCHAR2(50),
+    nombresP VARCHAR2(50),
+    fechaNacimientoP DATE,
+    generoP CHAR(1)
+);
+
+CREATE TABLE tMedico (
+    codM VARCHAR2(4) PRIMARY KEY,
+    tipoDocM VARCHAR2(15),
+    nroDocM VARCHAR2(12),
+    paternoM VARCHAR2(50),
+    maternoM VARCHAR2(50),
+    nombresM VARCHAR2(50),
+    celularM VARCHAR2(12),
+    fechaNacimientoM DATE,
+    generoM CHAR(1)
+);
+
+CREATE TABLE tEspecialidad (
+    codEsp VARCHAR2(4) PRIMARY KEY,
+    nombreEsp VARCHAR2(70),
+    descripcionEsp VARCHAR2(100)
+);
+
+CREATE TABLE tEnfermedad (
+    code VARCHAR2(4) PRIMARY KEY,
+    nombreE VARCHAR2(50),
+    descricionE VARCHAR2(100)
+);
+
+CREATE TABLE tDiagnostico (
+    codD VARCHAR2(4) PRIMARY KEY,
+    fechaHoraD TIMESTAMP,
+    descripcionD VARCHAR2(100),
+    codP VARCHAR2(4),
+    codM VARCHAR2(4),
+    FOREIGN KEY (codP) REFERENCES tPaciente (codP),
+    FOREIGN KEY (codM) REFERENCES tMedico (codM)
+);
+
+CREATE TABLE tEspecialidadDelMedico (
+    codEspM VARCHAR2(4) PRIMARY KEY,
+    codEsp VARCHAR2(4),
+    codM VARCHAR2(4),
+    fechaDeObtencionDeLaEspecialidadEspM DATE,
+    FOREIGN KEY (codEsp) REFERENCES tEspecialidad (codEsp),
+    FOREIGN KEY (codM) REFERENCES tMedico (codM)
+);
+
+CREATE TABLE tEnfermedadEnElDiagnostico (
+    CodED VARCHAR2(4) PRIMARY KEY,
+    codE VARCHAR2(4),
+    codD VARCHAR2(4),
+    FOREIGN KEY (codE) REFERENCES tEnfermedad (code),
+    FOREIGN KEY (codD) REFERENCES tDiagnostico (codD)
+);
+
+/* ==========================================================
+   3. INSERCIÓN DE DATOS (25 REGISTROS POR TABLA)
+   ========================================================== */
+
+-- PACIENTES (25)
+INSERT INTO tpaciente VALUES('P01', 'DNI', '10000001', 'Salas', 'Rivas', 'Juan', TO_DATE('02-02-2000','DD-MM-YYYY'), 'M');
+INSERT INTO tpaciente VALUES('P02', 'DNI', '10000002', 'Perez', 'Rozas', 'Elena', TO_DATE('01-10-2020','DD-MM-YYYY'), 'F');
+INSERT INTO tpaciente VALUES('P03', 'DNI', '10000003', 'Gomez', 'Luna', 'Carlos', TO_DATE('15-05-1985','DD-MM-YYYY'), 'M');
+INSERT INTO tpaciente VALUES('P04', 'DNI', '10000004', 'Lopez', 'Soto', 'Maria', TO_DATE('20-08-1992','DD-MM-YYYY'), 'F');
+INSERT INTO tpaciente VALUES('P05', 'DNI', '10000005', 'Diaz', 'Cruz', 'Jorge', TO_DATE('12-12-1978','DD-MM-YYYY'), 'M');
+INSERT INTO tpaciente VALUES('P06', 'DNI', '10000006', 'Torres', 'Vela', 'Ana', TO_DATE('05-03-2015','DD-MM-YYYY'), 'F');
+INSERT INTO tpaciente VALUES('P07', 'DNI', '10000007', 'Ruiz', 'Melo', 'Pedro', TO_DATE('30-01-1960','DD-MM-YYYY'), 'M');
+INSERT INTO tpaciente VALUES('P08', 'DNI', '10000008', 'Morales', 'Ríos', 'Lucía', TO_DATE('22-07-1999','DD-MM-YYYY'), 'F');
+INSERT INTO tpaciente VALUES('P09', 'DNI', '10000009', 'Castro', 'Arias', 'Hugo', TO_DATE('14-02-1988','DD-MM-YYYY'), 'M');
+INSERT INTO tpaciente VALUES('P10', 'DNI', '10000010', 'Reyes', 'Paz', 'Rosa', TO_DATE('09-11-2005','DD-MM-YYYY'), 'F');
+INSERT INTO tpaciente VALUES('P11', 'DNI', '10000011', 'Ortiz', 'Sol', 'Luis', TO_DATE('25-06-1994','DD-MM-YYYY'), 'M');
+INSERT INTO tpaciente VALUES('P12', 'DNI', '10000012', 'Silva', 'Díaz', 'Carmen', TO_DATE('18-04-1982','DD-MM-YYYY'), 'F');
+INSERT INTO tpaciente VALUES('P13', 'DNI', '10000013', 'Nuñez', 'Lara', 'Raul', TO_DATE('03-09-1975','DD-MM-YYYY'), 'M');
+INSERT INTO tpaciente VALUES('P14', 'DNI', '10000014', 'Mendoza', 'Gil', 'Sofia', TO_DATE('11-01-2012','DD-MM-YYYY'), 'F');
+INSERT INTO tpaciente VALUES('P15', 'DNI', '10000015', 'Paredes', 'Tello', 'Victor', TO_DATE('28-10-1968','DD-MM-YYYY'), 'M');
+INSERT INTO tpaciente VALUES('P16', 'DNI', '10000016', 'Vega', 'Campos', 'Laura', TO_DATE('16-12-1990','DD-MM-YYYY'), 'F');
+INSERT INTO tpaciente VALUES('P17', 'DNI', '10000017', 'Flores', 'Ibarra', 'Oscar', TO_DATE('07-07-1983','DD-MM-YYYY'), 'M');
+INSERT INTO tpaciente VALUES('P18', 'DNI', '10000018', 'Ramos', 'Quintana', 'Julia', TO_DATE('21-03-2002','DD-MM-YYYY'), 'F');
+INSERT INTO tpaciente VALUES('P19', 'DNI', '10000019', 'Espinoza', 'León', 'Mario', TO_DATE('13-08-1970','DD-MM-YYYY'), 'M');
+INSERT INTO tpaciente VALUES('P20', 'DNI', '10000020', 'Benitez', 'Vargas', 'Ines', TO_DATE('02-05-1996','DD-MM-YYYY'), 'F');
+INSERT INTO tpaciente VALUES('P21', 'DNI', '10000021', 'Vera', 'Cordova', 'Andres', TO_DATE('10-11-1989','DD-MM-YYYY'), 'M');
+INSERT INTO tpaciente VALUES('P22', 'DNI', '10000022', 'Chavez', 'Farfan', 'Paola', TO_DATE('27-04-1993','DD-MM-YYYY'), 'F');
+INSERT INTO tpaciente VALUES('P23', 'DNI', '10000023', 'Arias', 'Pinto', 'Fabio', TO_DATE('06-09-1981','DD-MM-YYYY'), 'M');
+INSERT INTO tpaciente VALUES('P24', 'DNI', '10000024', 'Solis', 'Guerra', 'Diana', TO_DATE('19-01-2018','DD-MM-YYYY'), 'F');
+INSERT INTO tpaciente VALUES('P25', 'DNI', '10000025', 'Miranda', 'Bello', 'Enrique', TO_DATE('24-06-1977','DD-MM-YYYY'), 'M');
+
+-- MÉDICOS (25)
+INSERT INTO tmedico VALUES('M1', 'DNI', '20000001', 'Zela', 'Ramirez', 'Javier', '999000001', TO_DATE('10-10-1970','DD-MM-YYYY'), 'M');
+INSERT INTO tmedico VALUES('M2', 'Carnet', '20000002', 'Cabral', 'Desousa', 'Alejandra', '999000002', TO_DATE('06-12-1975','DD-MM-YYYY'), 'F');
+INSERT INTO tmedico VALUES('M3', 'DNI', '20000003', 'Blanco', 'Torres', 'Marcos', '999000003', TO_DATE('15-01-1980','DD-MM-YYYY'), 'M');
+INSERT INTO tmedico VALUES('M4', 'DNI', '20000004', 'Suarez', 'Moya', 'Patricia', '999000004', TO_DATE('22-04-1982','DD-MM-YYYY'), 'F');
+INSERT INTO tmedico VALUES('M5', 'DNI', '20000005', 'Guillen', 'Sanz', 'Ricardo', '999000005', TO_DATE('30-08-1965','DD-MM-YYYY'), 'M');
+INSERT INTO tmedico VALUES('M6', 'DNI', '20000006', 'Calvo', 'Sosa', 'Elena', '999000006', TO_DATE('11-03-1978','DD-MM-YYYY'), 'F');
+INSERT INTO tmedico VALUES('M7', 'DNI', '20000007', 'Moro', 'Roca', 'Gabriel', '999000007', TO_DATE('05-07-1988','DD-MM-YYYY'), 'M');
+INSERT INTO tmedico VALUES('M8', 'DNI', '20000008', 'Gallardo', 'Luna', 'Beatriz', '999000008', TO_DATE('19-12-1984','DD-MM-YYYY'), 'F');
+INSERT INTO tmedico VALUES('M9', 'DNI', '20000009', 'Alegre', 'Soler', 'Fernando', '999000009', TO_DATE('02-09-1972','DD-MM-YYYY'), 'M');
+INSERT INTO tmedico VALUES('M10', 'DNI', '20000010', 'Vidal', 'Cano', 'Monica', '999000010', TO_DATE('14-06-1981','DD-MM-YYYY'), 'F');
+INSERT INTO tmedico VALUES('M11', 'DNI', '20000011', 'Rivas', 'Losa', 'Arturo', '999000011', TO_DATE('25-05-1979','DD-MM-YYYY'), 'M');
+INSERT INTO tmedico VALUES('M12', 'DNI', '20000012', 'Egea', 'Brun', 'Natalia', '999000012', TO_DATE('03-02-1986','DD-MM-YYYY'), 'F');
+INSERT INTO tmedico VALUES('M13', 'DNI', '20000013', 'Hervas', 'Ruiz', 'Santiago', '999000013', TO_DATE('17-10-1969','DD-MM-YYYY'), 'M');
+INSERT INTO tmedico VALUES('M14', 'DNI', '20000014', 'Bernal', 'Marín', 'Clara', '999000014', TO_DATE('08-11-1983','DD-MM-YYYY'), 'F');
+INSERT INTO tmedico VALUES('M15', 'DNI', '20000015', 'Soria', 'Valle', 'Hugo', '999000015', TO_DATE('12-01-1977','DD-MM-YYYY'), 'M');
+INSERT INTO tmedico VALUES('M16', 'DNI', '20000016', 'Olmo', 'Peña', 'Silvia', '999000016', TO_DATE('28-04-1985','DD-MM-YYYY'), 'F');
+INSERT INTO tmedico VALUES('M17', 'DNI', '20000017', 'Cortes', 'Bueno', 'Julian', '999000017', TO_DATE('06-03-1973','DD-MM-YYYY'), 'M');
+INSERT INTO tmedico VALUES('M18', 'DNI', '20000018', 'Royo', 'Maza', 'Isabel', '999000018', TO_DATE('20-07-1989','DD-MM-YYYY'), 'F');
+INSERT INTO tmedico VALUES('M19', 'DNI', '20000019', 'Prada', 'Pons', 'Adrian', '999000019', TO_DATE('15-09-1982','DD-MM-YYYY'), 'M');
+INSERT INTO tmedico VALUES('M20', 'DNI', '20000020', 'Barea', 'Lillo', 'Irene', '999000020', TO_DATE('10-12-1990','DD-MM-YYYY'), 'F');
+INSERT INTO tmedico VALUES('M21', 'DNI', '20000021', 'Marco', 'Rey', 'Ivan', '999000021', TO_DATE('24-05-1971','DD-MM-YYYY'), 'M');
+INSERT INTO tmedico VALUES('M22', 'DNI', '20000022', 'Mata', 'Foz', 'Lorena', '999000022', TO_DATE('13-08-1987','DD-MM-YYYY'), 'F');
+INSERT INTO tmedico VALUES('M23', 'DNI', '20000023', 'Vico', 'Mas', 'Emilio', '999000023', TO_DATE('30-01-1974','DD-MM-YYYY'), 'M');
+INSERT INTO tmedico VALUES('M24', 'DNI', '20000024', 'Luz', 'Sanz', 'Teresa', '999000024', TO_DATE('05-11-1984','DD-MM-YYYY'), 'F');
+INSERT INTO tmedico VALUES('M25', 'DNI', '20000025', 'Bello', 'Caro', 'Tomas', '999000025', TO_DATE('18-02-1980','DD-MM-YYYY'), 'M');
+
+-- ESPECIALIDADES (25)
+INSERT INTO tespecialidad VALUES('ES01', 'Otorrinolaringología', 'Ojos, nariz y boca');
+INSERT INTO tespecialidad VALUES('ES02', 'Pediatría', 'Neonato, niño y adolescente');
+INSERT INTO tespecialidad VALUES('ES03', 'Cardiología', 'Corazón y sistema circulatorio');
+INSERT INTO tespecialidad VALUES('ES04', 'Odontología', 'Dientes y encías');
+INSERT INTO tespecialidad VALUES('ES05', 'Dermatología', 'Cuidado de la piel');
+INSERT INTO tespecialidad VALUES('ES06', 'Ginecología', 'Salud femenina');
+INSERT INTO tespecialidad VALUES('ES07', 'Urología', 'Sistema urinario');
+INSERT INTO tespecialidad VALUES('ES08', 'Oftalmología', 'Salud ocular');
+INSERT INTO tespecialidad VALUES('ES09', 'Neurología', 'Sistema nervioso');
+INSERT INTO tespecialidad VALUES('ES10', 'Psiquiatría', 'Salud mental');
+INSERT INTO tespecialidad VALUES('ES11', 'Traumatología', 'Huesos y articulaciones');
+INSERT INTO tespecialidad VALUES('ES12', 'Endocrinología', 'Hormonas y metabolismo');
+INSERT INTO tespecialidad VALUES('ES13', 'Gastroenterología', 'Sistema digestivo');
+INSERT INTO tespecialidad VALUES('ES14', 'Neumología', 'Pulmones y respiración');
+INSERT INTO tespecialidad VALUES('ES15', 'Hematología', 'Sangre');
+INSERT INTO tespecialidad VALUES('ES16', 'Oncología', 'Cáncer');
+INSERT INTO tespecialidad VALUES('ES17', 'Nefrología', 'Riñones');
+INSERT INTO tespecialidad VALUES('ES18', 'Infectología', 'Infecciones');
+INSERT INTO tespecialidad VALUES('ES19', 'Reumatología', 'Tejido conjuntivo');
+INSERT INTO tespecialidad VALUES('ES20', 'Geriatría', 'Adulto mayor');
+INSERT INTO tespecialidad VALUES('ES21', 'Anestesiología', 'Alivio del dolor');
+INSERT INTO tespecialidad VALUES('ES22', 'Radiología', 'Imágenes médicas');
+INSERT INTO tespecialidad VALUES('ES23', 'Medicina Interna', 'Atención integral');
+INSERT INTO tespecialidad VALUES('ES24', 'Medicina General', 'Atención primaria');
+INSERT INTO tespecialidad VALUES('ES25', 'Cirugía General', 'Intervenciones quirúrgicas');
+
+-- ENFERMEDADES (25)
+INSERT INTO tEnfermedad VALUES('E01', 'Alergia respiratoria', 'Alergias en el sistema respiratorio');
+INSERT INTO tEnfermedad VALUES('E02', 'Sinusitis', 'Gripe crónica e inflamación');
+INSERT INTO tEnfermedad VALUES('E03', 'Artritis', 'Enfermedad crónica de los huesos');
+INSERT INTO tEnfermedad VALUES('E04', 'Diabetes Mellitus', 'Azúcar alta en sangre');
+INSERT INTO tEnfermedad VALUES('E05', 'Hipertensión', 'Presión arterial elevada');
+INSERT INTO tEnfermedad VALUES('E06', 'Asma', 'Dificultad respiratoria');
+INSERT INTO tEnfermedad VALUES('E07', 'Gastritis', 'Inflamación estomacal');
+INSERT INTO tEnfermedad VALUES('E08', 'Anemia', 'Falta de hierro');
+INSERT INTO tEnfermedad VALUES('E09', 'Migraña', 'Dolor de cabeza intenso');
+INSERT INTO tEnfermedad VALUES('E10', 'Dermatitis', 'Irritación de la piel');
+INSERT INTO tEnfermedad VALUES('E11', 'Bronquitis', 'Inflamación bronquial');
+INSERT INTO tEnfermedad VALUES('E12', 'Colesterol', 'Grasa en la sangre');
+INSERT INTO tEnfermedad VALUES('E13', 'Faringitis', 'Dolor de garganta');
+INSERT INTO tEnfermedad VALUES('E14', 'Otitis', 'Infección de oído');
+INSERT INTO tEnfermedad VALUES('E15', 'Cistitis', 'Infección urinaria');
+INSERT INTO tEnfermedad VALUES('E16', 'Gripe', 'Virus estacional');
+INSERT INTO tEnfermedad VALUES('E17', 'Conjuntivitis', 'Irritación ocular');
+INSERT INTO tEnfermedad VALUES('E18', 'Insomnio', 'Falta de sueño');
+INSERT INTO tEnfermedad VALUES('E19', 'Ansiedad', 'Trastorno nervioso');
+INSERT INTO tEnfermedad VALUES('E20', 'Hipotiroidismo', 'Baja actividad tiroidea');
+INSERT INTO tEnfermedad VALUES('E21', 'Escoliosis', 'Desviación de columna');
+INSERT INTO tEnfermedad VALUES('E22', 'Caries', 'Deterioro dental');
+INSERT INTO tEnfermedad VALUES('E23', 'Acné', 'Problema cutáneo');
+INSERT INTO tEnfermedad VALUES('E24', 'Varices', 'Venas dilatadas');
+INSERT INTO tEnfermedad VALUES('E25', 'Neumonía', 'Infección pulmonar grave');
+
+-- DIAGNÓSTICOS (25)
+INSERT INTO tdiagnostico VALUES('D01', TO_TIMESTAMP('20-04-2025 10:00:00','DD-MM-YYYY HH24:MI:SS'), 'Sinusitis aguda', 'P01', 'M1');
+INSERT INTO tdiagnostico VALUES('D02', TO_TIMESTAMP('21-04-2025 11:30:00','DD-MM-YYYY HH24:MI:SS'), 'Control infantil', 'P02', 'M2');
+INSERT INTO tdiagnostico VALUES('D03', TO_TIMESTAMP('22-04-2025 09:00:00','DD-MM-YYYY HH24:MI:SS'), 'Dolor de espalda', 'P03', 'M3');
+INSERT INTO tdiagnostico VALUES('D04', TO_TIMESTAMP('23-04-2025 15:00:00','DD-MM-YYYY HH24:MI:SS'), 'Cefalea intensa', 'P04', 'M4');
+INSERT INTO tdiagnostico VALUES('D05', TO_TIMESTAMP('24-04-2025 08:30:00','DD-MM-YYYY HH24:MI:SS'), 'Chequeo cardiaco', 'P05', 'M5');
+INSERT INTO tdiagnostico VALUES('D06', TO_TIMESTAMP('25-04-2025 10:15:00','DD-MM-YYYY HH24:MI:SS'), 'Erupción cutánea', 'P06', 'M6');
+INSERT INTO tdiagnostico VALUES('D07', TO_TIMESTAMP('26-04-2025 12:00:00','DD-MM-YYYY HH24:MI:SS'), 'Problema renal', 'P07', 'M7');
+INSERT INTO tdiagnostico VALUES('D08', TO_TIMESTAMP('27-04-2025 16:45:00','DD-MM-YYYY HH24:MI:SS'), 'Dificultad visión', 'P08', 'M8');
+INSERT INTO tdiagnostico VALUES('D09', TO_TIMESTAMP('28-04-2025 11:00:00','DD-MM-YYYY HH24:MI:SS'), 'Dolor estomacal', 'P09', 'M9');
+INSERT INTO tdiagnostico VALUES('D10', TO_TIMESTAMP('29-04-2025 14:20:00','DD-MM-YYYY HH24:MI:SS'), 'Fatiga crónica', 'P10', 'M10');
+INSERT INTO tdiagnostico VALUES('D11', TO_TIMESTAMP('30-04-2025 10:00:00','DD-MM-YYYY HH24:MI:SS'), 'Revisión anual', 'P11', 'M11');
+INSERT INTO tdiagnostico VALUES('D12', TO_TIMESTAMP('01-05-2025 09:30:00','DD-MM-YYYY HH24:MI:SS'), 'Tos persistente', 'P12', 'M12');
+INSERT INTO tdiagnostico VALUES('D13', TO_TIMESTAMP('02-05-2025 08:00:00','DD-MM-YYYY HH24:MI:SS'), 'Examen sangre', 'P13', 'M13');
+INSERT INTO tdiagnostico VALUES('D14', TO_TIMESTAMP('03-05-2025 12:45:00','DD-MM-YYYY HH24:MI:SS'), 'Inflamación garganta', 'P14', 'M14');
+INSERT INTO tdiagnostico VALUES('D15', TO_TIMESTAMP('04-05-2025 15:30:00','DD-MM-YYYY HH24:MI:SS'), 'Mareos', 'P15', 'M15');
+INSERT INTO tdiagnostico VALUES('D16', TO_TIMESTAMP('05-05-2025 10:10:00','DD-MM-YYYY HH24:MI:SS'), 'Dolor dental', 'P16', 'M16');
+INSERT INTO tdiagnostico VALUES('D17', TO_TIMESTAMP('06-05-2025 11:20:00','DD-MM-YYYY HH24:MI:SS'), 'Insomnio', 'P17', 'M17');
+INSERT INTO tdiagnostico VALUES('D18', TO_TIMESTAMP('07-05-2025 09:50:00','DD-MM-YYYY HH24:MI:SS'), 'Nerviosismo', 'P18', 'M18');
+INSERT INTO tdiagnostico VALUES('D19', TO_TIMESTAMP('08-05-2025 14:00:00','DD-MM-YYYY HH24:MI:SS'), 'Artritis leve', 'P19', 'M19');
+INSERT INTO tdiagnostico VALUES('D20', TO_TIMESTAMP('09-05-2025 08:15:00','DD-MM-YYYY HH24:MI:SS'), 'Control prenatal', 'P20', 'M20');
+INSERT INTO tdiagnostico VALUES('D21', TO_TIMESTAMP('10-05-2025 10:30:00','DD-MM-YYYY HH24:MI:SS'), 'Lesión rodilla', 'P21', 'M21');
+INSERT INTO tdiagnostico VALUES('D22', TO_TIMESTAMP('11-05-2025 12:10:00','DD-MM-YYYY HH24:MI:SS'), 'Migraña fuerte', 'P22', 'M22');
+INSERT INTO tdiagnostico VALUES('D23', TO_TIMESTAMP('12-05-2025 13:40:00','DD-MM-YYYY HH24:MI:SS'), 'Fiebre', 'P23', 'M23');
+INSERT INTO tdiagnostico VALUES('D24', TO_TIMESTAMP('13-05-2025 15:00:00','DD-MM-YYYY HH24:MI:SS'), 'Control vacunas', 'P24', 'M24');
+INSERT INTO tdiagnostico VALUES('D25', TO_TIMESTAMP('14-05-2025 11:00:00','DD-MM-YYYY HH24:MI:SS'), 'Diabetes control', 'P25', 'M25');
+
+-- ESPECIALIDADES DEL MÉDICO (25)
+INSERT INTO tespecialidaddelmedico VALUES('EM01', 'ES01', 'M1', TO_DATE('12-12-2010','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM02', 'ES02', 'M2', TO_DATE('15-05-2015','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM03', 'ES03', 'M3', TO_DATE('20-01-2012','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM04', 'ES04', 'M4', TO_DATE('10-06-2018','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM05', 'ES05', 'M5', TO_DATE('05-03-2009','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM06', 'ES06', 'M6', TO_DATE('22-11-2014','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM07', 'ES07', 'M7', TO_DATE('11-09-2011','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM08', 'ES08', 'M8', TO_DATE('30-04-2016','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM09', 'ES09', 'M9', TO_DATE('14-08-2013','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM10', 'ES10', 'M10', TO_DATE('02-12-2017','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM11', 'ES11', 'M11', TO_DATE('19-02-2010','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM12', 'ES12', 'M12', TO_DATE('08-07-2019','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM13', 'ES13', 'M13', TO_DATE('25-05-2008','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM14', 'ES14', 'M14', TO_DATE('13-10-2015','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM15', 'ES15', 'M15', TO_DATE('28-01-2012','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM16', 'ES16', 'M16', TO_DATE('06-04-2017','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM17', 'ES17', 'M17', TO_DATE('21-09-2011','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM18', 'ES18', 'M18', TO_DATE('03-12-2014','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM19', 'ES19', 'M19', TO_DATE('17-06-2013','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM20', 'ES20', 'M20', TO_DATE('29-03-2016','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM21', 'ES21', 'M21', TO_DATE('12-11-2010','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM22', 'ES22', 'M22', TO_DATE('24-05-2018','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM23', 'ES23', 'M23', TO_DATE('10-08-2012','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM24', 'ES24', 'M24', TO_DATE('04-02-2015','DD-MM-YYYY'));
+INSERT INTO tespecialidaddelmedico VALUES('EM25', 'ES02', 'M1', TO_DATE('01-01-2020','DD-MM-YYYY')); -- Segundo registro para M1 (prueba HAVING)
+
+-- ENFERMEDADES EN EL DIAGNÓSTICO (25)
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED01', 'E01', 'D01');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED02', 'E02', 'D01');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED03', 'E03', 'D19');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED04', 'E04', 'D25');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED05', 'E05', 'D05');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED06', 'E06', 'D12');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED07', 'E07', 'D09');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED08', 'E08', 'D13');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED09', 'E09', 'D22');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED10', 'E10', 'D06');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED11', 'E11', 'D12');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED12', 'E12', 'D05');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED13', 'E13', 'D14');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED14', 'E14', 'D14');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED15', 'E15', 'D07');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED16', 'E16', 'D23');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED17', 'E17', 'D08');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED18', 'E18', 'D17');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED19', 'E19', 'D18');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED20', 'E20', 'D10');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED21', 'E21', 'D03');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED22', 'E22', 'D16');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED23', 'E23', 'D06');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED24', 'E24', 'D15');
+INSERT INTO tenfermedadeneldiagnostico VALUES('ED25', 'E25', 'D12');
+
+COMMIT;
